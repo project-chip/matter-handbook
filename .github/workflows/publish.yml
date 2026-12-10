@@ -23,17 +23,17 @@ jobs:
       RETYPE_OUTPUT_PATH: ${{ needs.build.outputs.site_dir }}
     steps:
       - name: Checkout (for gh-pages history)
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
       - name: Download built artifact
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ needs.build.outputs.artifact_name }}
           path: ${{ needs.build.outputs.site_dir }}
 
       - name: Publish
-        uses: retypeapp/action-github-pages@latest
+        uses: retypeapp/action-github-pages@3edd31262123a286b401eb65557e5770b1880430 # v4.6.0
         with:
           update-branch: true

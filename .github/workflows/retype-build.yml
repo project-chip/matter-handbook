@@ -33,21 +33,21 @@ jobs:
       site_dir: ${{ steps.out.outputs.site_dir }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.checkout_ref || github.sha }}
           fetch-depth: 0
           persist-credentials: false
 
       - name: Build English
-        uses: retypeapp/action-build@latest
+        uses: retypeapp/action-build@511f266c5de1ef96182ff88847e6169b906f50a2 # v4.6.0
         with:
           override: '{"url":"${{ inputs.url }}"}'
         env:
           RETYPE_KEY: ${{ secrets.retype_license }}
 
       - name: Build Japanese
-        uses: retypeapp/action-build@latest
+        uses: retypeapp/action-build@511f266c5de1ef96182ff88847e6169b906f50a2 # v4.6.0
         with:
           config_path: src/ja
           output: ja
@@ -63,7 +63,7 @@ jobs:
           echo "site_dir=${RETYPE_OUTPUT_PATH:-.retype}" >> "$GITHUB_OUTPUT"
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ steps.out.outputs.artifact_name }}
           path: ${{ steps.out.outputs.site_dir }}
