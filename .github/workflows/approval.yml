@@ -41,7 +41,7 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       - name: Run label approvals
-        uses: p0fi/label-driven-review-and-approval-check@v1
+        uses: p0fi/label-driven-review-and-approval-check@v1.0.1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           config-path: .github/label-approvals.yml

@@ -38,7 +38,7 @@ jobs:
 
       # Invalidate CloudFront cache for the removed preview.
       - name: Invalidate CloudFront
-        uses: chetan/invalidate-cloudfront-action@v2
+        uses: chetan/invalidate-cloudfront-action@v2.4.2
         env:
           DISTRIBUTION: ${{ secrets.AWS_CF_DISTRIBUTION }}
           PATHS: '/pr-${{ github.event.number }}/*'
@@ -48,7 +48,7 @@ jobs:
 
       # Delete the preview comment from the pull request.
       - name: Delete preview comment
-        uses: thollander/actions-comment-pull-request@v3
+        uses: thollander/actions-comment-pull-request@v3.0.1
         with:
           comment-tag: pr-preview
           mode: delete
