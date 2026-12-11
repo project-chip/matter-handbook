@@ -26,7 +26,7 @@ jobs:
     steps:
       # Remove the PR preview directory from S3.
       - name: Remove from S3
-        uses: vitorsgomes/s3-rm-action@88c92c6bf3f0768c8462ee057f8c7ae8a7a8b70e # v1.0.1
+        uses: vitorsgomes/s3-rm-action@master
         with:
           args: --recursive
         env:
@@ -38,7 +38,7 @@ jobs:
 
       # Invalidate CloudFront cache for the removed preview.
       - name: Invalidate CloudFront
-        uses: chetan/invalidate-cloudfront-action@6adb1f613f4102ad81cd08a7ba83b8abe490cb8d # v2.4.2
+        uses: chetan/invalidate-cloudfront-action@v2.4.2
         env:
           DISTRIBUTION: ${{ secrets.AWS_CF_DISTRIBUTION }}
           PATHS: '/pr-${{ github.event.number }}/*'
@@ -48,7 +48,7 @@ jobs:
 
       # Delete the preview comment from the pull request.
       - name: Delete preview comment
-        uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b # v3.0.1
+        uses: thollander/actions-comment-pull-request@v3.0.1
         with:
           comment-tag: pr-preview
           mode: delete
