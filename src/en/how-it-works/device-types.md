@@ -114,7 +114,7 @@ As of Matter 1.7 the following types are certifiable.
   - [Network Infrastructure Devices](#network-infrastructure-devices)
     - [Network Infrastructure Manager](#network-infrastructure-manager)
     - [Thread Border Router](#thread-border-router)
-    - [Commissioning By Proxy](#commissioning-by-proxy)
+    - [Commissioning by Proxy](#commissioning-by-proxy)
   - [Cameras](#cameras)
     - [Camera](#camera)
     - [Floodlight Camera](#floodlight-camera)
@@ -251,7 +251,7 @@ A generic switch can be either momentary or latching in state, with multiple pos
 The Generic Switch device type and the On/Off Light Switch device type both convey information about interactions with a switch to another device.
 
 - The On/Off Light Switch will send On/Off/Toggle commands from its On/Off (client) cluster to a device implementing the On/Off (server) cluster to control the on/off functionality of that device. An On/Off Light Switch device can also implement Groups and Scenes clusters and thus send group and scene commands. Basically, it is targeted at directly sending control commands to other devices. The binding table is used to tell the device where to send the commands.
-- The Generic Switch device type will send updates of attributes (for Latching Switch only) and events to subscribed parties which implement the Switch client cluster, as indications of inter­ action with the switch - leaving the interpretation (e.g. which device should be actuated because of the interaction) to the subscribed party. So it can be compared to a sensor-type device.
+- The Generic Switch device type will send updates of attributes (for Latching Switch only) and events to subscribed parties which implement the Switch client cluster, as indications of interaction with the switch - leaving the interpretation (e.g. which device should be actuated because of the interaction) to the subscribed party. So it can be compared to a sensor-type device.
 
 This allows a more comprehensive controller to combine the information from the switch with other inputs or information sources (e.g. time of day, user presence) to determine which control commands (e.g. on/off, scene recall, attribute change) are sent to other devices in the network.
 
@@ -382,13 +382,13 @@ A Thermostat Controller is a device capable of controlling a Thermostat.
 
 #### Basic Video Player
 
-A Basic Video Player  represents a device that is able to play media to a physical output or to a display screen which is part of the device.
+A Basic Video Player represents a device that is able to play media to a physical output or to a display screen which is part of the device.
 A Basic Video Player has playback controls (play, pause, etc.) and keypad remote controls (up, down, number input), but is not able to launch content and is not a content app platform.
 For example, a Basic Video Player can be a traditional TV device a physical media playback device such as a DVD Player, or a device that provides input to another device like a TV or computer monitor.
 
 #### Casting Video Player
 
-A Casting Video Player  represents a device that is able to play media to a physical  output or to a display screen which is part of the device.
+A Casting Video Player represents a device that is able to play media to a physical output or to a display screen which is part of the device.
 A Casting Video Player has basic controls for playback (play, pause, etc.) and keypad input (up, down, number input), and is able to launch content.
 For example, a Casting Video Player can be a smart TV device, a TV Set Top Box, or a content streaming device that provides input to another device like a TV or computer monitor.
 
@@ -409,7 +409,7 @@ A dedicated endpoint is needed because the On/Off cluster can also be used for o
 
 #### Content App
 
-A Content App is usually an application built by a Content Provider. A Casting Video Player with a Content App Platform is able to launch Content Apps and represent these apps as separate end­ points.
+A Content App is usually an application built by a Content Provider. A Casting Video Player with a Content App Platform is able to launch Content Apps and represent these apps as separate endpoints.
 
 #### Casting Video Client
 
@@ -580,11 +580,11 @@ Border Routers, conventional application devices like smart speakers, media stre
 lighting fixtures equipped with a Thread Border Router, as well as Wi-Fi Routers incorporating
 Thread Border Router functionality.
 
-#### Commissioning By Proxy
+#### Commissioning by Proxy
 
-A Commissioning By Proxy device provides a proxy allowing a Commissioner to access network technologies not supported locally, or to extend the commissioning range of the Commissioner. The proxy encapsulates the Commissioner messages and converts them into the protocol specific messages according to the selected technology. This allows the Commissioner to provision devices onto the fabric without supporting the network technology, and to add new access network technologies to Matter without upgrading commissioners' hardware.
+A Commissioning by Proxy device provides a proxy allowing a Commissioner to access network technologies not supported locally, or to extend the commissioning range of the Commissioner. The proxy encapsulates the Commissioner messages and converts them into the protocol specific messages according to the selected technology. This allows the Commissioner to provision devices onto the fabric without supporting the network technology, and to add new access network technologies to Matter without upgrading commissioners' hardware.
 
-The commissioning process is owned by the Commissioner and Commissionee, with the proxy forwarding packets both ways without processing the contents. Examples of physical devices that could implement the Commissioning By Proxy device type are Wi-Fi gateway routers, or Wi-Fi (using PAF) or BLE dongles.
+The commissioning process is owned by the Commissioner and Commissionee, with the proxy forwarding packets both ways without processing the contents. Examples of physical devices that could implement the Commissioning by Proxy device type are Wi-Fi gateway routers, or Wi-Fi (using PAF) or BLE dongles.
 
 ### Cameras
 
